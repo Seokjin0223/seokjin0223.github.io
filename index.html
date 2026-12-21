@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seokjin Park · Robotics & CrossFit</title>
+<meta name="description" content="Seokjin Park at Seoul National University. Dexterous robotic hands and robots in everyday life.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf8;color:#202326;font:16px/1.6 system-ui,sans-serif;--accent:#48657a;--tint:#e4ebef}body.hobby{--accent:#b64418;--tint:#f8e7dc}main{max-width:785px;margin:auto;padding:36px 24px 90px}header{text-align:center}nav{display:flex;position:relative;background:#eaeae7;width:226px;border-radius:40px;margin:auto}nav:before{content:'';position:absolute;width:50%;height:100%;background:var(--accent);border-radius:40px;transition:.4s}.hobby nav:before{transform:translateX(100%)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}nav a{position:relative;width:50%;font-size:15px;color:#333;padding:8px 0;transition:.35s}nav a[aria-current=true]{color:white}.portrait{width:142px;height:142px;border-radius:50%;overflow:hidden;margin:32px auto 18px}.strip{width:200%;display:flex;height:100%;transition:transform .45s ease}.hobby .strip{transform:translateX(-50%)}.strip span{display:grid;place-items:center;width:50%;background:#e4ebef;color:#48657a;font:italic 54px Georgia,serif;letter-spacing:-4px}.strip span+span{background:#f8e7dc;color:#b64418}h1,h2{font:italic 64px/1.1 Georgia,serif;letter-spacing:-.045em;margin:0 0 14px}h2{font-size:34px;margin:24px 0 12px}header p{margin:0 0 9px}header section{min-height:62px}article{margin-top:38px;border-top:1px solid #d9d9d6}article p{max-width:650px;line-height:1.8}section,article{animation:enter .4s ease}body:not(.hobby) .fitness,.hobby .research{display:none}@keyframes enter{from{opacity:0;transform:translateY(6px)}}summary,.line{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:12px}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}details,.line{border-bottom:1px solid #dededb}b{color:var(--accent);font-variant-numeric:tabular-nums}summary b{margin-left:auto}summary:after{content:'+';width:18px;color:var(--accent)}details[open] summary:after{content:'−'}small{color:#6d7173;font-weight:400}.inside{padding:4px 0 20px}iframe,video{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:black}h2+div{margin-top:16px}@media(max-width:540px){main{padding:22px 20px}h1{font-size:47px}.portrait{width:112px;height:112px}header p{font-size:15px}article{margin-top:22px}}@media(prefers-reduced-motion:reduce){*,:before{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<header><nav><a href="#research">Research</a><a href="#hobby">Hobby</a></nav>
+<div class="portrait" aria-hidden="true"><div class="strip"><span>SP</span><span>CF</span></div></div>
+<h1>Seokjin Park</h1>
+<section class="research"><p>Robotics researcher at Seoul National University</p><a href="https://github.com/Seokjin0223">GitHub ↗</a></section>
+<section class="fitness"><p>I do CrossFit in my free time.</p><small>Personal bests in pounds</small></section></header>
+<article class="research"><h2>Research interests</h2><p>I’m interested in dexterous robotic hands and the role robots should play in the spaces where people live and work. How can robots handle everyday objects and help people without getting in their way?</p></article>
+<article class="fitness"><h2>Personal records</h2><div id="lifts"></div></article></main>
+<script>
+// Movement, best lift in lb, optional video URL, optional date
+const records = [
+  ['Bench Press', 205],
+  ['Back Squat', 300],
+  ['Front Squat', 245],
+  ['Deadlift', 300],
+  ['Clean', null],
+  ['Snatch', null]
+];
+function renderMode(){
+ const hobby=location.hash==='#hobby';
+ document.body.classList.toggle('hobby',hobby);
+ document.querySelectorAll('nav a').forEach((a,i)=>a.setAttribute('aria-current',String(i===Number(hobby))));
+ if(!hobby)document.querySelectorAll('details').forEach(d=>d.open=false);
+}
+for(const [lift,lb,url,date] of records){
+ const row=document.createElement(url?'details':'div');
+ const title=document.createElement(url?'summary':'div');
+ if(!url)title.className='line';
+ title.textContent=lift;
+ const score=document.createElement(lb?'b':'small');
+ score.textContent=lb?lb+' lb':'Not tested';title.append(score);row.append(title);
+ if(url){
+  const panel=document.createElement('div');panel.className='inside';row.append(panel);
+  row.ontoggle=()=>{
+   panel.replaceChildren();if(!row.open)return;
+   const u=new URL(url);if(u.protocol!=='https:')return;
+   const id=['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)&&(u.searchParams.get('v')||u.pathname.split('/').pop());
+   const yt=id&&/^[a-zA-Z0-9_-]{11}$/.test(id);
+   const video=document.createElement(yt?'iframe':'video');video.title=lift;video.controls=true;video.allowFullscreen=true;
+   video.src=yt?'https://www.youtube-nocookie.com/embed/'+id:url;
+   panel.append(video);if(date)panel.append(date);
+  };
+ }
+ document.getElementById('lifts').append(row);
+}
+window.onhashchange=renderMode;renderMode();
+</script></body></html>
