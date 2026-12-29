@@ -11,6 +11,12 @@ body{font-family:'DM Sans',system-ui,sans-serif;font-optical-sizing:auto}
 h1,h2,.strip span{font-family:inherit;font-style:normal;font-weight:600;letter-spacing:-.025em}
 h1,.strip span{font-variation-settings:'opsz' 40}
 b{font-weight:600}
+.paper h3{margin:0 0 8px;font-size:1.25rem;line-height:1.35;letter-spacing:-.015em;font-weight:600;text-wrap:balance}
+.paper .authors{font-size:.96rem;line-height:1.65;text-wrap:pretty;color:#51565b}
+.paper strong{color:#202326;font-weight:700}
+.paper footer{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;font-size:.94rem}
+.paper footer span{color:#60656a}
+.paper footer a{font-weight:600;white-space:nowrap}
 </style></head><body><main>
 <header><nav><a href="#research">Research</a><a href="#hobby">Hobby</a></nav>
 <div class="portrait" aria-hidden="true"><div class="strip"><span>SP</span><span>CF</span></div></div>
@@ -19,13 +25,23 @@ b{font-weight:600}
 <section class="fitness"><p>I do CrossFit in my free time.</p><small>Personal bests in pounds</small></section></header>
 <article class="research"><h2>Research interests</h2><p>I’m interested in dexterous robotic hands and the role robots should play in the spaces where people live and work.</p>
 <p>How can robots handle everyday objects and help people without getting in their way?</p></article>
+<article class="research paper">
+<h2>Papers</h2>
+<h3>Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots</h3>
+<p class="authors">Jonguk&nbsp;Cheon, Jeonghwa&nbsp;Heo, <strong>Seokjin&nbsp;Park</strong>, Yeonsoo&nbsp;Park, Gyeongrak&nbsp;Choe, H.&nbsp;Jin&nbsp;Kim, Youngseok&nbsp;Jang</p>
+<footer>
+<span>arXiv preprint, 2026</span>
+<a href="https://arxiv.org/abs/2612.41439">arXiv ↗</a>
+<a href="https://seasoned-place.github.io/">Project page ↗</a>
+</footer>
+</article>
 <article class="fitness"><h2>Personal records</h2><div id="lifts"></div></article></main>
 <script>
 // Movement, best lift in lb, optional video URL, optional date
 const records = [
   ['Bench Press', 205],
   ['Back Squat', 300],
-  ['Front Squat', 245],
+  ['Front Squat', 265],
   ['Deadlift', 300],
   ['Clean', null],
   ['Snatch', null]
